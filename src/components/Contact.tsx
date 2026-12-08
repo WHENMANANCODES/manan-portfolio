@@ -155,7 +155,7 @@ export default function Contact() {
         <motion.h2 {...reveal} className="max-w-5xl font-display text-display-lg font-medium">
           Have an interesting problem?
           <br />
-          <span className="outline-text">Let’s build something.</span>
+          <span className="outline-text">Let's build something.</span>
         </motion.h2>
 
         <div className="mt-16 grid gap-16 lg:mt-24 lg:grid-cols-12 lg:gap-8">

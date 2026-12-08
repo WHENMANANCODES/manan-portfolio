@@ -2,12 +2,12 @@ export const profile = {
   name: "Manan Jain",
   firstName: "Manan",
   lastName: "Jain",
-  role: "Software engineer in the making",
+  role: "Final-year Computer Science student",
   location: "Jaipur, Rajasthan, India",
   status: "Open to internships and entry-level roles",
   currentFocus: "Full-stack development and problem solving",
   intro:
-    "Final-year CS student who turns ideas into working products, and big problems into small, solvable ones.",
+    "I build full-stack apps and AI features, from API design through deployment.",
   email: "mananjain564@gmail.com",
   resumeUrl: "/Manan_Jain_Resume.pdf",
 };
@@ -26,10 +26,10 @@ export const education = {
 };
 
 export const dsa = {
-  solved: "200+", // resume says 200+, brief said 250+. Set the true number.
+  solved: "250+",
   platforms: ["LeetCode", "GeeksforGeeks"],
   language: "C++",
-  topics: ["Arrays", "Linked Lists", "Trees", "Recursion", "Greedy Algorithms"],
+  topics: ["Arrays", "Linked Lists", "Trees", "Recursion", "Greedy Algorithms", "Dynamic Programming", "Graphs", "Hashing"],
   philosophy:
     "Understand the pattern, not just the solution. Break the problem down, solve the smallest version, then build back up.",
 };
@@ -45,7 +45,7 @@ export type Project = {
   features: string[];
   github: string;
   live: string;
-  mockup: "dashboard" | "studio" | "hackathon";
+  screenshots: { src: string; alt: string }[];
 };
 
 export const projects: Project[] = [
@@ -67,7 +67,13 @@ export const projects: Project[] = [
     ],
    github: "https://github.com/WHENMANANCODES/Interview-Prep-Dashboard",
 live: "https://dsa-prep-dashboard.vercel.app/login", 
-    mockup: "dashboard",
+    screenshots: [
+      { src: "/projects/dsa-prep-dashboard.png", alt: "DSA Tracker dashboard with problem totals, sheet progress, and recent activity" },
+      { src: "/projects/dsa-prep-sheets.png", alt: "DSA Tracker practice sheets with progress across four DSA sheets" },
+      { src: "/projects/dsa-prep-problems.png", alt: "DSA Tracker problem list with topic filters and solving history" },
+      { src: "/projects/dsa-prep-weekly.png", alt: "DSA Tracker weekly performance charts" },
+      { src: "/projects/dsa-prep-streak.png", alt: "DSA Tracker streak statistics and difficulty breakdown" },
+    ],
   },
   {
     id: "perfect-post",
@@ -87,20 +93,10 @@ live: "https://dsa-prep-dashboard.vercel.app/login",
     ],
     github: "https://github.com/WHENMANANCODES/Perfect-Post",
 live: "https://perfect-post.vercel.app/",
-    mockup: "studio",
-  },
-  {
-    id: "sih-2025",
-    title: "Smart India Hackathon Project", // TODO: real project name
-    tagline: "TODO: one sentence on what the team built.",
-    problem: "TODO: the problem statement your team picked.",
-    role: "TODO: your contribution",
-    period: "2025",
-    stack: [], // TODO
-    features: [],
-    github: "",
-    live: "",
-    mockup: "hackathon",
+    screenshots: [
+      { src: "/projects/perfect-post.png", alt: "Perfect Post content creation screen with upload canvas and destination options" },
+      { src: "/projects/perfect-post-result.png", alt: "Perfect Post generated caption and soundtrack recommendations for a palace photo" },
+    ],
   },
 ];
 
@@ -108,7 +104,6 @@ export type JourneyEntry = { when: string; title: string; detail: string };
 
 export const journey: JourneyEntry[] = [
   { when: "2023", title: "Started B.Tech in CSE", detail: "JECRC University, Jaipur. Current CGPA 8.55." },
-  { when: "2025", title: "Smart India Hackathon", detail: "Ranked 7th of 270+ teams in the prelims and earned the 4th Appreciation Prize." },
   { when: "Dec 2025", title: "Built DSA Prep Dashboard", detail: "First full MERN product, deployed to production." },
   { when: "Apr 2026", title: "Built Perfect Post", detail: "Worked with the Gemini API, Cloudinary and the iTunes Search API." },
 ];
@@ -146,11 +141,11 @@ export const nav = [
 ];
 
 export const about = {
-  statement: "I turn ideas into working products, and big problems into small ones.",
+  statement: "I build full-stack products that make everyday work easier.",
   paragraphs: [
     "I'm a final-year Computer Science student at JECRC University in Jaipur. I like understanding how things work underneath, then using that to build something people can actually use.",
     "Most of my learning happens by building. The DSA Prep Dashboard is a full MERN app for tracking practice, and Perfect Post uses the Gemini API to turn a photo into captions and a matching soundtrack. Both are deployed on Vercel and Render.",
-    "Alongside projects I practice data structures and algorithms in C++, and I ranked 7th of 270+ teams in the Smart India Hackathon 2025 prelims.",
+    "Alongside projects I practice data structures and algorithms in C++.",
   ],
   facts: [
     { label: "Studying", value: "B.Tech in Computer Science & Engineering, 2023 – 2027" },

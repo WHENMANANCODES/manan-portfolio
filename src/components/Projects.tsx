@@ -1,23 +1,53 @@
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { projects, type Project } from "../data/portfolio";
-import { Mockup } from "./Mockups";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Mockup wrapper: slow parallax drift while scrolling, small lift on hover. */
-function Preview({ kind, drift = 36 }: { kind: Project["mockup"]; drift?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [drift, -drift]);
+/** Keep screenshots steady so the project UI stays easy to inspect. */
+function Preview({ project }: { project: Project }) {
+  const [index, setIndex] = useState(0);
+  const screenshots = project.screenshots;
+  const active = screenshots[index];
+  const move = (direction: number) => {
+    setIndex((current) => (current + direction + screenshots.length) % screenshots.length);
+  };
 
   return (
-    <div ref={ref}>
-      <motion.div style={reduce ? undefined : { y }} className="transition-transform duration-500 ease-out hover:-translate-y-1">
-        <Mockup kind={kind} />
-      </motion.div>
+    <div className="relative">
+      <img
+        src={active.src}
+        alt={active.alt}
+        className="h-auto w-full rounded-xl border border-white/10 shadow-2xl shadow-black/30"
+        loading="lazy"
+      />
+      {screenshots.length > 1 && (
+        <div role="group" aria-label={`${project.title} screenshots`}>
+          <button
+            type="button"
+            onClick={() => move(-1)}
+            aria-label="Previous screenshot"
+            className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-ink/85 text-white shadow-lg transition-colors hover:bg-ink sm:left-5"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <button
+            type="button"
+            onClick={() => move(1)}
+            aria-label="Next screenshot"
+            className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-ink/85 text-white shadow-lg transition-colors hover:bg-ink sm:right-5"
+          >
+            <ChevronRight size={20} />
+          </button>
+          <span
+            aria-live="polite"
+            className="absolute bottom-3 right-3 rounded-full border border-white/15 bg-ink/85 px-3 py-1 font-mono text-xs text-white sm:bottom-5 sm:right-5"
+          >
+            {index + 1} / {screenshots.length}
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -63,7 +93,7 @@ function CaseStudy({ p, startOpen = false }: { p: Project; startOpen?: boolean }
         aria-controls={id}
         className="flex min-h-12 w-full items-center justify-between py-3 text-left font-display text-lg"
       >
-        Case study
+        What problem are we solving?
         <Plus size={20} className={`transition-transform duration-300 ${open ? "rotate-45 text-lime" : ""}`} />
       </button>
       <AnimatePresence initial={false}>
@@ -78,7 +108,7 @@ function CaseStudy({ p, startOpen = false }: { p: Project; startOpen?: boolean }
           >
             <dl className="space-y-5 pb-6 text-[0.9375rem] leading-relaxed text-white/75">
               <div>
-                <dt className="meta mb-1">The problem</dt>
+                <dt className="meta mb-1">Problem we're solving</dt>
                 <dd>{p.problem}</dd>
               </div>
               <div>
@@ -156,7 +186,7 @@ function Featured({ p, index }: { p: Project; index: number }) {
         <Heading p={p} index={index} />
       </Reveal>
       <div className="mt-12 sm:mt-16">
-        <Preview kind={p.mockup} />
+        <Preview project={p} />
       </div>
       <Reveal className="mt-16 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-8">
         <div className="space-y-6 lg:col-span-5">
@@ -171,53 +201,17 @@ function Featured({ p, index }: { p: Project; index: number }) {
   );
 }
 
-/** Split: details left, preview right */
-function Split({ p, index }: { p: Project; index: number }) {
-  return (
-    <article className="grid items-center gap-12 border-t border-white/10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-8">
-      <Reveal className="space-y-8 lg:col-span-5">
-        <Heading p={p} index={index} />
-        <Stack items={p.stack} />
-        <Links p={p} />
-        <CaseStudy p={p} />
-      </Reveal>
-      <div className="lg:col-span-6 lg:col-start-7">
-        <Preview kind={p.mockup} drift={24} />
-      </div>
-    </article>
-  );
-}
-
-/** Quiet: preview left and smaller, text right */
-function Quiet({ p, index }: { p: Project; index: number }) {
-  return (
-    <article className="grid items-start gap-12 border-t border-white/10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-8">
-      <div className="lg:col-span-5">
-        <Preview kind={p.mockup} drift={16} />
-      </div>
-      <Reveal className="space-y-8 lg:col-span-6 lg:col-start-7">
-        <Heading p={p} index={index} />
-        <Stack items={p.stack} />
-        <Links p={p} />
-        <CaseStudy p={p} startOpen />
-      </Reveal>
-    </article>
-  );
-}
-
 export default function Projects() {
   return (
     <section id="work" className="py-24 sm:py-32">
       <div className="shell">
         <div className="mb-14 sm:mb-20">
-          <h2 className="font-display text-display-lg font-medium">Selected work</h2>
+          <h2 className="font-display text-display-lg font-medium">My work</h2>
           <p className="mt-5 max-w-lg text-lg text-white/70">
-            Three things I built or helped build, from tracking practice to shipping AI features.
+            Projects I built, from tracking practice to shipping AI features.
           </p>
         </div>
-        {projects.map((p, i) =>
-          i === 0 ? <Featured key={p.id} p={p} index={i} /> : i === 1 ? <Split key={p.id} p={p} index={i} /> : <Quiet key={p.id} p={p} index={i} />
-        )}
+        {projects.map((p, i) => <Featured key={p.id} p={p} index={i} />)}
       </div>
     </section>
   );

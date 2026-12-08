@@ -23,5 +23,5 @@
 @layer components {
   .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12; }
   .meta { @apply font-mono text-xs text-muted sm:text-[0.8125rem]; }
-  .outline-text { color: transparent; -webkit-text-stroke: 1.5px currentColor; }
+  .outline-text { color: transparent; -webkit-text-stroke: 1.5px #17191e; }
 }

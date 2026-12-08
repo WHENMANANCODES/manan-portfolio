@@ -3,10 +3,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
-import { nav } from "./data/portfolio";
 import Contact from "./components/Contact";
-
-const built = ["home", "about", "work", "skills"];
 
 export default function App() {
   return (
@@ -18,14 +15,15 @@ export default function App() {
         <Projects />
         <Skills />
         <Contact />
-        {nav
-          .filter((item) => !built.includes(item.id))
-          .map((item) => (
-            <section key={item.id} id={item.id} className="shell flex min-h-screen items-center border-b border-white/10">
-              <h2 className="font-display text-display-lg">{item.label}</h2>
-            </section>
-          ))}
       </main>
+      <footer className="border-t border-white/10 py-6">
+        <div className="shell flex flex-wrap items-center justify-between gap-4">
+          <p className="meta">© {new Date().getFullYear()} Manan Jain · Jaipur, India</p>
+          <a href="#home" className="text-sm text-muted transition-colors hover:text-lime">
+            Back to top ↑
+          </a>
+        </div>
+      </footer>
     </>
   );
 }

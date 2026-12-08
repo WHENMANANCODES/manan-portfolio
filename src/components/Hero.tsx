@@ -54,7 +54,6 @@ export default function Hero() {
             {profile.status}
           </p>
           <div className="meta hidden text-right sm:block">
-            <p>26.9124° N, 75.7873° E</p>
             <p>{profile.location}</p>
           </div>
         </motion.div>
@@ -76,7 +75,7 @@ export default function Hero() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button href="#work">Explore my work</Button>
               <Button href="#contact" variant="secondary">
-                Let’s connect
+                Let's connect
               </Button>
               <Button href={profile.resumeUrl} download variant="ghost">
                 Resume
@@ -87,7 +86,7 @@ export default function Hero() {
           <motion.div {...fade(0.75)} className="md:col-span-4 md:col-start-9">
             <p className="meta">Currently exploring</p>
             <p className="mt-2 font-display text-2xl leading-tight tracking-tight sm:text-3xl">{profile.currentFocus}</p>
-            <p className="meta mt-6">Click or tap the grid to reroute the search.</p>
+            <p className="meta mt-6">Interactive pathfinding visualization</p>
           </motion.div>
         </div>
       </div>
