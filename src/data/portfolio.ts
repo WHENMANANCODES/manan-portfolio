@@ -68,11 +68,13 @@ export const projects: Project[] = [
    github: "https://github.com/WHENMANANCODES/Interview-Prep-Dashboard",
 live: "https://dsa-prep-dashboard.vercel.app/login", 
     screenshots: [
+      { src: "/projects/dsa-prep-login.png", alt: "DSA Tracker sign in screen" },
       { src: "/projects/dsa-prep-dashboard.png", alt: "DSA Tracker dashboard with problem totals, sheet progress, and recent activity" },
       { src: "/projects/dsa-prep-sheets.png", alt: "DSA Tracker practice sheets with progress across four DSA sheets" },
       { src: "/projects/dsa-prep-problems.png", alt: "DSA Tracker problem list with topic filters and solving history" },
       { src: "/projects/dsa-prep-weekly.png", alt: "DSA Tracker weekly performance charts" },
       { src: "/projects/dsa-prep-streak.png", alt: "DSA Tracker streak statistics and difficulty breakdown" },
+      { src: "/projects/dsa-prep-logout.png", alt: "DSA Tracker logout confirmation dialog" },
     ],
   },
   {
